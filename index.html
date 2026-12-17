@@ -29,7 +29,6 @@
 <link rel="preload" href="fonts/PTMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
 <link rel="preload" as="image" href="img/No_de_Fumaca_Logo_Vert_Branco.svg" media="(max-width:860px)" fetchpriority="high">
 <link rel="preload" as="image" href="img/No_de_Fumaca_Logo_Horizontal_Branco.svg" media="(min-width:861px)" fetchpriority="high">
-<link rel="preload" as="image" href="img/capa-1600.webp" imagesrcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" imagesizes="(max-aspect-ratio:16/9) 207vh, 100vw">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MusicGroup","@id":"https://nodefumaca.com.br/#banda","name":"Nó de Fumaça","alternateName":["Banda Nó de Fumaça","No de Fumaca"],"url":"https://nodefumaca.com.br/","logo":"https://nodefumaca.com.br/icon-512.png","image":"https://nodefumaca.com.br/og.jpg","description":"Banda de rock nacional que toca versões mais pesadas e intensas de O Rappa, Planet Hemp, Plebe Rude, Legião Urbana, Charlie Brown Jr., Capital Inicial e Raimundos, misturando hardcore, reggae, rap e punk rock. Show de até 3 horas, com cerca de 35 músicas, equipamento próprio e máquina de fumaça.","genre":["Rock nacional","Hardcore","Reggae","Rap rock","Punk rock"],"foundingLocation":{"@type":"Place","name":"São Caetano do Sul, SP, Brasil"},"areaServed":"Grande São Paulo","telephone":"+55-11-97727-8559","contactPoint":{"@type":"ContactPoint","contactType":"Contratação de shows","telephone":"+55-11-97727-8559","url":"https://wa.link/glh6cp","availableLanguage":"pt-BR"},"sameAs":["https://www.instagram.com/nodefumaca_/","https://www.youtube.com/@bandanodefuma%C3%A7a"],"member":[{"@type":"OrganizationRole","roleName":"Vocal","member":{"@type":"Person","name":"Dirceu Gama","sameAs":"https://www.instagram.com/dirceu_gama/"}},{"@type":"OrganizationRole","roleName":"Guitarra","member":{"@type":"Person","name":"Danilo Couto","sameAs":"https://www.instagram.com/danilojcouto/"}},{"@type":"OrganizationRole","roleName":"Baixo","member":{"@type":"Person","name":"Felipe Freitas","sameAs":"https://www.instagram.com/felipe.amorimfreitas/"}},{"@type":"OrganizationRole","roleName":"Bateria","member":{"@type":"Person","name":"Paulo Henrique","sameAs":"https://www.instagram.com/92phc/"}},{"@type":"OrganizationRole","roleName":"Produtor","member":{"@type":"Person","name":"Roberto Rispoli","sameAs":"https://www.instagram.com/betorispoli1976/"}}]},{"@type":"WebSite","@id":"https://nodefumaca.com.br/#site","url":"https://nodefumaca.com.br/","name":"Banda Nó de Fumaça","inLanguage":"pt-BR","publisher":{"@id":"https://nodefumaca.com.br/#banda"}},{"@type":"WebPage","@id":"https://nodefumaca.com.br/#pagina","url":"https://nodefumaca.com.br/","name":"Banda Nó de Fumaça","description":"Nó de Fumaça é uma banda de rock nacional de São Caetano do Sul (SP) com versões pesadas de O Rappa, Planet Hemp, Charlie Brown Jr. e Capital Inicial. Show de até 3 horas, equipamento próprio e máquina de fumaça. Contrate pelo WhatsApp.","inLanguage":"pt-BR","isPartOf":{"@id":"https://nodefumaca.com.br/#site"},"about":{"@id":"https://nodefumaca.com.br/#banda"},"primaryImageOfPage":"https://nodefumaca.com.br/og.jpg"}]}</script>
 <style>
 /* fontes da marca: Oldburg Display nos títulos, PT Mono nos textos */
@@ -377,6 +376,8 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 .hero{padding:0;min-height:100vh;min-height:100svh;display:grid;place-items:center;overflow:hidden;background:#0d0d0d}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 35%,rgba(0,0,0,.2) 60%,rgba(0,0,0,.78));pointer-events:none;z-index:1}
 .hero .hbg{position:absolute;left:0;right:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 40%;translate:0 var(--py,0px);will-change:translate;filter:grayscale(1) contrast(1.05) brightness(.92)}
+.hero .hbg{opacity:0;transition:opacity .9s ease}
+.hero .hbg.in{opacity:1}
 .hlogo{position:relative;margin:0;width:min(78vw,860px);line-height:0}
 .hlogo img{width:100%;height:auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
 .hfoot{position:absolute;z-index:2;left:0;right:0;bottom:0;display:flex;justify-content:space-between;align-items:end;gap:24px;padding:0 clamp(20px,6vw,96px) clamp(24px,4vw,44px)}
@@ -457,7 +458,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   <a class="btn" href="https://wa.link/glh6cp">Chamar no WhatsApp</a>
 </div>
 <section class="hero" id="capa" data-n="Capa" data-enter>
-  <img class="hbg" src="img/capa-1600.webp" srcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" sizes="(max-aspect-ratio:16/9) 207vh, 100vw" width="2560" height="1440" decoding="async" alt="A banda Nó de Fumaça tocando num palco ao ar livre, envolta em fumaça">
+  <img class="hbg" data-src="img/capa-1600.webp" data-srcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" sizes="(max-aspect-ratio:16/9) 207vh, 100vw" width="2560" height="1440" decoding="async" alt="A banda Nó de Fumaça tocando num palco ao ar livre, envolta em fumaça">
   <div class="hmid">
     <h1 class="hlogo"><picture><source media="(max-width:860px)" srcset="img/No_de_Fumaca_Logo_Vert_Branco.svg" width="878" height="560"><img src="img/No_de_Fumaca_Logo_Horizontal_Branco.svg" width="1420" height="337" fetchpriority="high" alt="Nó de Fumaça"></picture></h1>
     <p class="tag">Rock 'n roll nacional</p>
@@ -499,7 +500,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <section id="release" data-n="Release">
   <div class="in">
   <div class="art">
-    <div class="big"><img class="bw" src="img/banda-bosque-874.webp" srcset="img/banda-bosque-600.webp 600w, img/banda-bosque-874.webp 874w" sizes="(max-width:900px) 100vw, 50vw" width="874" height="1400" alt="A banda Nó de Fumaça tocando ao ar livre" loading="lazy" decoding="async"></div>
+    <div class="big"><img class="bw" data-src="img/banda-bosque-874.webp" data-srcset="img/banda-bosque-600.webp 600w, img/banda-bosque-874.webp 874w" sizes="(max-width:900px) 100vw, 50vw" width="874" height="1400" alt="A banda Nó de Fumaça tocando ao ar livre" loading="lazy" decoding="async"></div>
     <div class="tx">
       <h2>Release</h2>
       <p>A Nó de Fumaça nasceu para reacender o peso, a energia e o discurso crítico do rock nacional.</p>
@@ -529,8 +530,8 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
     </div>
 
     <div class="showph">
-      <div><img class="bw" src="img/show-flag-1400.webp" srcset="img/show-flag-800.webp 800w, img/show-flag-1400.webp 1400w" sizes="(max-width:560px) 100vw, 50vw" width="1400" height="788" alt="Banda e público com a bandeira da Nó de Fumaça" loading="lazy" decoding="async"></div>
-      <div><img class="bw" src="img/show-publico2-1400.webp" srcset="img/show-publico2-800.webp 800w, img/show-publico2-1400.webp 1400w" sizes="(max-width:560px) 100vw, 50vw" width="1400" height="788" alt="A banda na frente do público lotado" loading="lazy" decoding="async"></div>
+      <div><img class="bw" data-src="img/show-flag-1400.webp" data-srcset="img/show-flag-800.webp 800w, img/show-flag-1400.webp 1400w" sizes="(max-width:560px) 100vw, 50vw" width="1400" height="788" alt="Banda e público com a bandeira da Nó de Fumaça" loading="lazy" decoding="async"></div>
+      <div><img class="bw" data-src="img/show-publico2-1400.webp" data-srcset="img/show-publico2-800.webp 800w, img/show-publico2-1400.webp 1400w" sizes="(max-width:560px) 100vw, 50vw" width="1400" height="788" alt="A banda na frente do público lotado" loading="lazy" decoding="async"></div>
     </div>
 
     <hr class="sep">
@@ -585,7 +586,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <dialog id="lb"><img alt=""></dialog>
 
 <section class="quote" aria-label="Citação">
-  <img class="bw" src="img/frase-1600.webp" srcset="img/frase-960.webp 960w, img/frase-1600.webp 1600w, img/frase-2400.webp 2400w" sizes="(max-aspect-ratio:16/9) 231vh, 100vw" width="2400" height="1350" alt="A banda tocando no palco do evento do Insanos MC" loading="lazy" decoding="async">
+  <img class="bw" data-src="img/frase-1600.webp" data-srcset="img/frase-960.webp 960w, img/frase-1600.webp 1600w, img/frase-2400.webp 2400w" sizes="(max-aspect-ratio:16/9) 231vh, 100vw" width="2400" height="1350" alt="A banda tocando no palco do evento do Insanos MC" loading="lazy" decoding="async">
   <blockquote id="statement" data-moment="word-highlight">Um show vivo, pulsante e conectado com o público: um convite pra cantar, questionar e sentir o som.</blockquote>
 </section>
 
@@ -608,7 +609,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <!-- 9 · CONTATO -->
 <section class="fin" id="contato" data-n="Contato">
   <div class="in">
-    <h2><img class="flogo" src="img/No_de_Fumaca_Logo_Vert_Branco.svg" width="878" height="560" loading="lazy" alt="Nó de Fumaça"></h2>
+    <h2><img class="flogo" data-src="img/No_de_Fumaca_Logo_Vert_Branco.svg" width="878" height="560" loading="lazy" alt="Nó de Fumaça"></h2>
     <p class="call">Leve o show pro seu palco</p>
   </div>
   <div class="finfoot">
@@ -620,7 +621,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
       </div>
       <div class="ctas"><a class="btn" href="https://wa.link/glh6cp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>Chamar no WhatsApp</a></div>
     </div>
-    <img class="finph" src="img/rodape-1920.webp" srcset="img/rodape-960.webp 960w, img/rodape-1920.webp 1920w" sizes="100vw" alt="A banda e o público cantando juntos" width="1920" height="1080" loading="lazy" decoding="async">
+    <img class="finph" data-src="img/rodape-1920.webp" data-srcset="img/rodape-960.webp 960w, img/rodape-1920.webp 1920w" sizes="100vw" alt="A banda e o público cantando juntos" width="1920" height="1080" loading="lazy" decoding="async">
   </div>
 </section>
 
@@ -630,6 +631,18 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <script>
 /* roda depois da primeira pintura da tela, para a capa aparecer antes */
 requestAnimationFrame(() => setTimeout(() => {
+/* carregamento sob demanda: capa logo após o logo aparecer; demais imagens quando a seção chega perto da tela */
+const lzLoad = el => { const d = el.dataset; if (d.srcset) { el.srcset = d.srcset; delete d.srcset; } if (d.src) { el.src = d.src; delete d.src; } if (d.poster) { el.poster = d.poster; delete d.poster; } };
+{
+  const hb = document.querySelector('.hero .hbg');
+  hb.addEventListener('load', () => hb.classList.add('in'), {once: true});
+  lzLoad(hb); if (hb.complete && hb.naturalWidth) hb.classList.add('in');
+}
+const lzSel = '[data-src],[data-srcset],[data-poster]';
+const lzOn = new WeakSet();
+const lzIO = new IntersectionObserver(es => es.forEach(e => { if (!e.isIntersecting) return; lzOn.add(e.target); e.target.querySelectorAll(lzSel).forEach(lzLoad); lzIO.unobserve(e.target); }), {rootMargin: '900px 0px'});
+const lzWatch = () => document.querySelectorAll('section').forEach(sc => { if (!lzOn.has(sc)) lzIO.observe(sc); else sc.querySelectorAll(lzSel).forEach(lzLoad); });
+
 {
 /* ====== EDITE AQUI ====== */
 const CONTATO = {
@@ -660,7 +673,7 @@ const rep = (h, n) => Array(n).fill(h).join('');
 
 if ($('members')) $('members').innerHTML = MEMBROS.filter(m => m[0]).map(([n,i,ig,img]) => `
   <div class="mem">
-    <figure>${img ? `<img class="bw" src="${img}" width="500" height="600" alt="${esc(n)}, ${esc(i)} da Nó de Fumaça" loading="lazy" decoding="async">` : '<span class="q">Foto em breve</span>'}</figure>
+    <figure>${img ? `<img class="bw" data-src="${img}" width="500" height="600" alt="${esc(n)}, ${esc(i)} da Nó de Fumaça" loading="lazy" decoding="async">` : '<span class="q">Foto em breve</span>'}</figure>
     <h3>${n ? esc(n) : blank('Nome')}</h3>
     <p>${i ? esc(i) : blank('Instrumento')}</p>
     ${ig ? `<a href="https://www.instagram.com/${esc(ig)}/">@${esc(ig)}</a>` : blank('@instagram')}
@@ -681,7 +694,7 @@ $('set').innerHTML = ['Lado B / Homem Amarelo','Polícia','Até Quando','Queiman
 
 $('venues').innerHTML = [
   ['insanos','Insanos MC'],['oldtown','Old Town English Pub'],['cervejazul','Cervejazul'],['praieira','A Praieira Bar'],['gruta','A Gruta Bar'],['komb','Komb Rock Bar ZL'],['refugio','O Refúgio Bar'],['bosque','Bosque do Povo'],['lamafia','La Mafia Music Club'],['isapub','Isa Pub'],['acustica','Acústica Studios'],['kilua','Kilua Cervejaria']
-].map(([f,n]) => `<figure title="${n}"><img src="venues/${f}.webp" alt="${n}" loading="lazy" decoding="async"></figure>`).join('');
+].map(([f,n]) => `<figure title="${n}"><img data-src="venues/${f}.webp" alt="${n}" loading="lazy" decoding="async"></figure>`).join('');
 
 if ($('quotes')) $('quotes').innerHTML = DEPOIMENTOS.map(([t,n,c]) => `<blockquote>
   <p>${t ? '“' + esc(t) + '”' : blank('Depoimento de quem assistiu ao show')}</p>
@@ -721,7 +734,7 @@ function loopCarousel(track, html, n, opts = {}) {
 /* vídeos */
 const rs = $('reels');
 const reelHTML = REELS.map(([f,t,p]) => `<figure class="reel">
-  <div class="box"><video src="video/${f}.mp4?v=2" poster="video/${f}.webp" preload="none" playsinline loop></video>
+  <div class="box"><video src="video/${f}.mp4?v=2" data-poster="video/${f}.webp" preload="none" playsinline loop></video>
   <button class="play" aria-label="Tocar vídeo: ${t}"></button></div>
   <figcaption>${t}<span>${p}</span></figcaption></figure>`).join('');
 const stopReel = o => { if (o.classList.contains('playing')) { o.classList.remove('playing'); const v = o.querySelector('video'); v.pause(); v.controls = false; } };
@@ -742,7 +755,7 @@ $('next').onclick = () => vc.go(1);
     ['roi1Fizq7Rk','Tudo que ela gosta de escutar','Charlie Brown Jr.']
   ];
   const tr = $('yttrack'), cap = $('ytcap'), dots = $('ytdots');
-  const thumb = ([id, t, a]) => `<button class="ytplay" aria-label="Assistir ${esc(t)} (${esc(a)})"><img src="https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></button>`;
+  const thumb = ([id, t, a]) => `<button class="ytplay" aria-label="Assistir ${esc(t)} (${esc(a)})"><img data-src="https://i.ytimg.com/vi_webp/${id}/maxresdefault.webp" width="1280" height="720" alt="" loading="lazy" decoding="async"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></button>`;
   tr.innerHTML = YT.map(v => `<div class="yt">${thumb(v)}</div>`).join('');
   dots.innerHTML = YT.map((_, i) => `<button title="Vídeo ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('');
   const sl = [...tr.children], db = [...dots.children];
@@ -774,7 +787,7 @@ $('next').onclick = () => vc.go(1);
 const G = Array.from({length:20}, (_, i) => 'img/fotos/f' + String(i + 1).padStart(2,'0'));
 const pages = []; for (let i = 0; i < G.length; i += 5) pages.push(G.slice(i, i + 5));
 const gp = $('gpages');
-gp.innerHTML = pages.map(p => `<div class="gpage">${p.map(s => `<button aria-label="Ampliar foto"><img src="${s}-800.webp" srcset="${s}-800.webp 800w, ${s}.webp 1600w" sizes="(max-width:600px) 50vw, 34vw" data-full="${s}.webp" alt="Foto de show da Nó de Fumaça" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
+gp.innerHTML = pages.map(p => `<div class="gpage">${p.map(s => `<button aria-label="Ampliar foto"><img data-src="${s}-800.webp" data-srcset="${s}-800.webp 800w, ${s}.webp 1600w" sizes="(max-width:600px) 50vw, 34vw" data-full="${s}.webp" alt="Foto de show da Nó de Fumaça" loading="lazy" decoding="async"></button>`).join('')}</div>`).join('');
 $('pager').innerHTML = pages.map((_, i) => `<button title="Página ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('');
 const pbtn = [...$('pager').children], gpg = [...gp.children];
 pbtn.forEach((b, i) => b.onclick = () => gp.scrollTo({left: gpg[i].offsetLeft - gpg[0].offsetLeft, behavior: 'smooth'}));
@@ -906,6 +919,8 @@ $('copyRelease').addEventListener('click', async () => {
 /* links externos abrem em nova guia */
 document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
 new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.querySelectorAll && [n, ...n.querySelectorAll('a')].forEach(a => { if (a.matches?.('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; } })))).observe(document.body, {childList: true, subtree: true});
+lzWatch();
+new MutationObserver(lzWatch).observe(document.querySelector('main') || document.body, {childList: true, subtree: true});
 }));
 </script>
 </body>
