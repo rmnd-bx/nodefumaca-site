@@ -206,7 +206,8 @@ section{padding:clamp(72px,10vw,140px) 0;position:relative}
 .reel.playing button.play{display:none}
 .reel figcaption{text-align:center;font-size:13px;font-weight:700;margin-top:14px;line-height:1.35}
 .reel figcaption span{display:block;font-weight:400;color:var(--mute)}
-.ytw{max-width:1040px;margin:0 auto clamp(64px,8vw,120px)}
+.ytw{max-width:var(--wrap);margin:0 auto clamp(64px,8vw,120px)}
+.ytinfo{padding-inline:clamp(4px,1vw,12px)}
 .ytcar{position:relative}
 .yttrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
 .yttrack::-webkit-scrollbar{display:none}
@@ -486,14 +487,14 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <!-- 6 · VÍDEOS -->
 <section id="videos" data-n="Vídeos">
   <div class="in vhead"><h2>Vídeos</h2><p>Mais nos destaques do <a href="https://www.instagram.com/nodefumaca_/">Instagram</a> e no <a href="https://www.youtube.com/@bandanodefuma%C3%A7a">YouTube</a>.</p></div>
-  <div class="in"><div class="ytw">
+  <div class="ytw">
     <div class="ytcar">
       <div class="yttrack" id="yttrack" tabindex="0" aria-label="Vídeos do YouTube"></div>
       <button class="arr p" id="ytprev" aria-label="Vídeo anterior do YouTube">‹</button>
       <button class="arr n" id="ytnext" aria-label="Próximo vídeo do YouTube">›</button>
     </div>
     <div class="ytinfo"><div id="ytcap" aria-live="polite"></div><nav class="pager" id="ytdots" aria-label="Vídeos do YouTube"></nav></div>
-  </div></div>
+  </div>
   <div class="car3">
     <button class="arr p" id="prev" aria-label="Vídeo anterior">‹</button>
     <div class="reels" id="reels" tabindex="0" aria-label="Vídeos dos shows"></div>
