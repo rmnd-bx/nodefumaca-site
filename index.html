@@ -375,7 +375,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 .hero::after{content:"";position:absolute;inset:0;background:linear-gradient(180deg,rgba(0,0,0,.55),rgba(0,0,0,.18) 35%,rgba(0,0,0,.2) 60%,rgba(0,0,0,.78));pointer-events:none;z-index:1}
 .hero .hbg{position:absolute;left:0;right:0;top:-8%;width:100%;height:116%;object-fit:cover;object-position:50% 40%;translate:0 var(--py,0px);will-change:translate;filter:grayscale(1) contrast(1.05) brightness(.92)}
 .hero .hbg{opacity:0;transition:opacity .9s ease}
-.hero .hbg.in{opacity:1}
+.hero .hbg.shown{opacity:1}
 .hlogo{position:relative;margin:0;width:min(78vw,860px);line-height:0}
 .hlogo svg{display:block;width:100%;height:auto;filter:drop-shadow(0 6px 30px rgba(0,0,0,.45))}
 .hlogo .lg-v{display:none}
@@ -387,7 +387,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 .hfoot .hct a,.hfoot .hct .blank{font:inherit;color:#e6e6e6;text-decoration:none;border:0}
 .hfoot .hct a:hover{text-decoration:underline;text-underline-offset:4px}
 .hmid{position:relative;z-index:2;display:flex;flex-direction:column;align-items:center;gap:clamp(14px,2vw,26px)}
-.hero .tag{margin:0;font-size:clamp(14px,1.3vw,19px);letter-spacing:.42em;padding-left:.42em}
+.hero .tag{margin:calc(min(78vw,860px) * -.03 - 8px) 0 0;font-size:clamp(14px,1.3vw,19px);letter-spacing:.42em;padding-left:.42em}
 .hfoot .city{font-family:"PT Mono",ui-monospace,monospace;font-size:clamp(13px,1.1vw,16px);letter-spacing:.06em;text-transform:uppercase;color:#e6e6e6;text-align:right}
 @media(prefers-reduced-motion:no-preference){
   .hero .hbg{animation:settle 1.1s var(--ease) both}
@@ -416,7 +416,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   .top .wa{margin-left:auto}
   .hlogo{width:min(72vw,440px)}
   .hlogo picture{display:block}
-  .hero .tag{font-size:calc(min(72vw,440px) * .871 / 16.4);letter-spacing:.18em;padding-left:.18em;margin-top:calc(min(72vw,440px) * -.045)}
+  .hero .tag{font-size:calc(min(72vw,440px) * .871 / 16.4);letter-spacing:.18em;padding-left:.18em;margin-top:calc(min(72vw,440px) * -.045 - 10px)}
   .hfoot{flex-direction:column;align-items:center;gap:10px;text-align:center}
   .hfoot .hct{justify-content:center}
   .hfoot .city{text-align:center}
@@ -466,7 +466,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   <div class="hfoot">
     <div class="hct">
       <span><small>WhatsApp</small> <span data-c="whats"><a href="https://wa.link/glh6cp" target="_blank" rel="noopener">+55 11 97727-8559</a></span></span>
-      <span><small>Tel</small> <span data-c="tel"><a href="tel:+5511977278559">+55 11 97727-8559</a></span></span>
+      <span><small>Instagram</small> <a href="https://www.instagram.com/nodefumaca_/" target="_blank" rel="noopener">@nodefumaca_</a></span>
     </div>
     <div class="city">São Caetano do Sul · SP</div>
   </div>
@@ -635,8 +635,8 @@ requestAnimationFrame(() => setTimeout(() => {
 const lzLoad = el => { const d = el.dataset; if (d.srcset) { el.srcset = d.srcset; delete d.srcset; } if (d.src) { el.src = d.src; delete d.src; } if (d.poster) { el.poster = d.poster; delete d.poster; } };
 {
   const hb = document.querySelector('.hero .hbg');
-  hb.addEventListener('load', () => hb.classList.add('in'), {once: true});
-  lzLoad(hb); if (hb.complete && hb.naturalWidth) hb.classList.add('in');
+  hb.addEventListener('load', () => hb.classList.add('shown'), {once: true});
+  lzLoad(hb); if (hb.complete && hb.naturalWidth) hb.classList.add('shown');
 }
 const lzSel = '[data-src],[data-srcset],[data-poster]';
 const lzOn = new WeakSet();
