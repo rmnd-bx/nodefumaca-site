@@ -398,10 +398,11 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   .pager button:first-child{margin-left:0}
   .ytinfo{flex-direction:column;align-items:flex-start;gap:28px;margin-top:22px;padding-inline:clamp(20px,6vw,96px)}
   .pager.below{justify-content:flex-start;padding-inline:clamp(20px,6vw,96px);margin-top:28px}
-  .hero .hbg{object-position:0% 40%;animation:settle 1.1s var(--ease) both,pan 38s ease-in-out 1.1s infinite alternate}
+  .hero .hbg{object-position:50% 40%;animation:settle 1.1s var(--ease) both,panstart 19s ease-in-out .6s forwards,pan 38s ease-in-out 19.6s infinite alternate}
   .tech{row-gap:clamp(56px,12vw,88px)}
 }
 @media(min-width:861px){.mnav{display:none!important}}
+@keyframes panstart{from{object-position:50% 40%}to{object-position:0% 40%}}
 @keyframes pan{from{object-position:0% 40%}to{object-position:100% 40%}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
