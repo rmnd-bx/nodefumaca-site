@@ -3,7 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width,initial-scale=1">
-<title>Nó de Fumaça — Media kit</title>
+<title>Banda Nó de Fumaça</title>
 <meta name="claude:search" content="Media kit de uma banda de rock nacional em estilo editorial preto e branco: capa com a banda recortada sobre o nome em letras vazadas, formação, release, como é o show, casas onde já tocou, vídeos verticais em carrossel, galeria paginada e materiais de divulgação para baixar. Também chamado press kit, EPK ou kit de imprensa.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
@@ -373,7 +373,6 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   </div>
   <div class="hfoot">
     <div class="hct">
-      <span><small>E-mail</small> <span data-c="email"></span></span>
       <span><small>WhatsApp</small> <span data-c="whats"></span></span>
       <span><small>Tel</small> <span data-c="tel"></span></span>
     </div>
@@ -515,7 +514,6 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
     <img class="bw finph" src="img/show-publico2.jpg" alt="A banda e o público cantando juntos" loading="lazy">
     <div class="in">
       <div class="ct">
-        <div><small>E-mail</small><span data-c="email"></span></div>
         <div><small>WhatsApp</small><span data-c="whats"></span></div>
         <div><small>Telefone</small><span data-c="tel"></span></div>
         <div><small>Redes</small><span><a href="https://www.instagram.com/nodefumaca_/">Instagram</a> · <a href="https://www.youtube.com/@bandanodefuma%C3%A7a">YouTube</a></span></div>
@@ -533,8 +531,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 {
 /* ====== EDITE AQUI ====== */
 const CONTATO = {
-  email: '',                       // ex.: 'contato@nodefumaca.com.br'
-  tel: '',                         // ex.: '(11) 9 0000-0000'
+  tel: '+55 11 97727-8559',
   whats: 'https://wa.link/glh6cp'
 };
 const MEMBROS = [
@@ -553,10 +550,9 @@ const $ = id => document.getElementById(id);
 const esc = s => String(s).replace(/[&<>"']/g, c => ({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
 const blank = t => `<span class="blank">${t}</span>`;
 
-const tel = CONTATO.tel ? `<a href="tel:${esc(CONTATO.tel.replace(/\D/g,''))}">${esc(CONTATO.tel)}</a>` : blank('a definir');
-const em = CONTATO.email ? `<a href="mailto:${esc(CONTATO.email)}">${esc(CONTATO.email)}</a>` : blank('a definir');
-const wa = `<a href="${esc(CONTATO.whats)}">${esc(CONTATO.whats.replace('https://',''))}</a>`;
-document.querySelectorAll('[data-c]').forEach(e => e.innerHTML = {email:em, tel, whats:wa}[e.dataset.c]);
+const tel = CONTATO.tel ? `<a href="tel:+${esc(CONTATO.tel.replace(/\D/g,''))}">${esc(CONTATO.tel)}</a>` : blank('a definir');
+const wa = `<a href="${esc(CONTATO.whats)}">${esc(CONTATO.tel)}</a>`;
+document.querySelectorAll('[data-c]').forEach(e => e.innerHTML = {tel, whats:wa}[e.dataset.c]);
 
 const rep = (h, n) => Array(n).fill(h).join('');
 
@@ -732,7 +728,7 @@ A Nó de Fumaça nasceu para reacender o peso, a energia e o discurso crítico d
 
 No palco, atitude, improviso, máquina de fumaça e muita interação com o público: um show vivo, pra cantar junto, questionar e sentir o som.
 
-Instagram: @nodefumaca_ · YouTube: @bandanodefumaca · WhatsApp: wa.link/glh6cp`;
+Instagram: @nodefumaca_ · YouTube: @bandanodefumaca · WhatsApp: +55 11 97727-8559`;
 $('copyRelease').addEventListener('click', async () => {
   try { await navigator.clipboard.writeText(RELEASE); msg('Release copiado.'); }
   catch { msg('Não deu para copiar automaticamente. Selecione o texto da seção Release.'); }
