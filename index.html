@@ -206,6 +206,23 @@ section{padding:clamp(72px,10vw,140px) 0;position:relative}
 .reel.playing button.play{display:none}
 .reel figcaption{text-align:center;font-size:13px;font-weight:700;margin-top:14px;line-height:1.35}
 .reel figcaption span{display:block;font-weight:400;color:var(--mute)}
+.ytw{max-width:1040px;margin:0 auto clamp(64px,8vw,120px)}
+.ytcar{position:relative}
+.yttrack{display:flex;overflow-x:auto;scroll-snap-type:x mandatory;scrollbar-width:none;border-radius:18px}
+.yttrack::-webkit-scrollbar{display:none}
+.yt{flex:0 0 100%;scroll-snap-align:center;aspect-ratio:16/9;position:relative;background:#000;overflow:hidden}
+.yt>*{position:absolute;inset:0;width:100%;height:100%;border:0}
+.ytplay{padding:0;background:#000;cursor:pointer}
+.ytplay img{width:100%;height:100%;object-fit:cover;transition:transform .6s var(--ease),opacity .3s}
+.ytplay .ico{position:absolute;left:50%;top:50%;width:clamp(56px,6vw,80px);height:clamp(56px,6vw,80px);translate:-50% -50%;border-radius:50%;background:#fff;color:#000;display:grid;place-items:center;transition:transform .3s var(--ease)}
+.ytplay .ico svg{width:34%;height:34%;margin-left:6%}
+@media(hover:hover){.ytplay:hover img{transform:scale(1.02);opacity:.85}.ytplay:hover .ico{transform:scale(1.08)}}
+.ytcar .arr{top:calc(50% - 22px);border-radius:999px}
+.ytcar .arr.p{left:16px}.ytcar .arr.n{right:16px}
+.ytinfo{display:flex;justify-content:space-between;align-items:center;gap:16px 32px;flex-wrap:wrap;margin-top:20px}
+.ytinfo b{display:block;font:400 clamp(18px,1.6vw,24px)/1.1 "Oldburg Display",sans-serif;text-transform:uppercase}
+.ytinfo span{display:block;margin-top:6px;font:400 13px "PT Mono",ui-monospace,monospace;letter-spacing:.06em;color:var(--mute)}
+.ytinfo a{color:inherit}
 .arr{position:absolute;top:calc(50% - 40px);width:44px;height:44px;border:1px solid #777;background:#000;color:#fff;font-size:18px;cursor:pointer;z-index:2}
 .arr:hover{background:#fff;color:#000}
 .arr.p{left:clamp(12px,4vw,60px)}.arr.n{right:clamp(12px,4vw,60px)}
@@ -469,6 +486,14 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 <!-- 6 · VÍDEOS -->
 <section id="videos" data-n="Vídeos">
   <div class="in vhead"><h2>Vídeos</h2><p>Mais nos destaques do <a href="https://www.instagram.com/nodefumaca_/">Instagram</a> e no <a href="https://www.youtube.com/@bandanodefuma%C3%A7a">YouTube</a>.</p></div>
+  <div class="in"><div class="ytw">
+    <div class="ytcar">
+      <div class="yttrack" id="yttrack" tabindex="0" aria-label="Vídeos do YouTube"></div>
+      <button class="arr p" id="ytprev" aria-label="Vídeo anterior do YouTube">‹</button>
+      <button class="arr n" id="ytnext" aria-label="Próximo vídeo do YouTube">›</button>
+    </div>
+    <div class="ytinfo"><div id="ytcap" aria-live="polite"></div><nav class="pager" id="ytdots" aria-label="Vídeos do YouTube"></nav></div>
+  </div></div>
   <div class="car3">
     <button class="arr p" id="prev" aria-label="Vídeo anterior">‹</button>
     <div class="reels" id="reels" tabindex="0" aria-label="Vídeos dos shows"></div>
@@ -630,6 +655,42 @@ vc.els.forEach(r => r.querySelector('.play').addEventListener('click', () => {
 $('prev').onclick = () => vc.go(-1);
 $('next').onclick = () => vc.go(1);
 
+/* youtube: um vídeo por vez; o player só carrega ao clicar */
+{
+  const YT = [
+    ['lTBBh8Y1oZA','Mantenha o respeito','Planet Hemp'],
+    ['oLDWOE1G190','Lado B Lado A','O Rappa'],
+    ['roi1Fizq7Rk','Tudo que ela gosta de escutar','Charlie Brown Jr.']
+  ];
+  const tr = $('yttrack'), cap = $('ytcap'), dots = $('ytdots');
+  const thumb = ([id, t, a]) => `<button class="ytplay" aria-label="Assistir ${esc(t)} (${esc(a)})"><img src="https://i.ytimg.com/vi/${id}/maxresdefault.jpg" alt="" loading="lazy"><span class="ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 4l14 8-14 8z" fill="currentColor"/></svg></span></button>`;
+  tr.innerHTML = YT.map(v => `<div class="yt">${thumb(v)}</div>`).join('');
+  dots.innerHTML = YT.map((_, i) => `<button aria-label="Vídeo ${i+1}">${String(i+1).padStart(2,'0')}</button>`).join('');
+  const sl = [...tr.children], db = [...dots.children];
+  let cur = 0;
+  const reset = i => { if (sl[i].querySelector('iframe')) sl[i].innerHTML = thumb(YT[i]); };
+  const show = i => {
+    cur = i;
+    const [id, t, a] = YT[i];
+    cap.innerHTML = `<b>${esc(t)}</b><span>Cover · ${esc(a)} · <a href="https://www.youtube.com/watch?v=${id}">ver no YouTube</a></span>`;
+    db.forEach((b, k) => b.classList.toggle('on', k === i));
+    sl.forEach((_, k) => k !== i && reset(k));
+  };
+  const go = i => { i = (i + YT.length) % YT.length; tr.scrollTo({left: sl[i].offsetLeft - sl[0].offsetLeft, behavior: 'smooth'}); show(i); };
+  $('ytprev').onclick = () => go(cur - 1);
+  $('ytnext').onclick = () => go(cur + 1);
+  db.forEach((b, i) => b.onclick = () => go(i));
+  tr.addEventListener('keydown', e => { if (e.key === 'ArrowLeft') go(cur - 1); if (e.key === 'ArrowRight') go(cur + 1); });
+  const ytObs = new IntersectionObserver(es => es.forEach(e => { if (e.isIntersecting) { const i = sl.indexOf(e.target); if (i !== cur) show(i); } }), {root: tr, threshold: .6});
+  sl.forEach(x => ytObs.observe(x));
+  tr.addEventListener('click', e => {
+    const b = e.target.closest('.ytplay'); if (!b) return;
+    const i = sl.indexOf(b.parentElement), [id, t] = YT[i];
+    b.parentElement.innerHTML = `<iframe src="https://www.youtube-nocookie.com/embed/${id}?autoplay=1&rel=0" title="${esc(t)}" allow="autoplay; encrypted-media; picture-in-picture; fullscreen" allowfullscreen></iframe>`;
+  });
+  show(0);
+}
+
 /* galeria: mosaico paginado (5 fotos por página, 3 linhas) */
 const G = Array.from({length:20}, (_, i) => 'img/fotos/f' + String(i + 1).padStart(2,'0') + '.jpg');
 const pages = []; for (let i = 0; i < G.length; i += 5) pages.push(G.slice(i, i + 5));
@@ -734,6 +795,10 @@ $('copyRelease').addEventListener('click', async () => {
   catch { msg('Não deu para copiar automaticamente. Selecione o texto da seção Release.'); }
 });
 }
+
+/* links externos abrem em nova guia */
+document.querySelectorAll('a[href^="http"]').forEach(a => { a.target = '_blank'; a.rel = 'noopener'; });
+new MutationObserver(ms => ms.forEach(m => m.addedNodes.forEach(n => n.querySelectorAll && [n, ...n.querySelectorAll('a')].forEach(a => { if (a.matches?.('a[href^="http"]')) { a.target = '_blank'; a.rel = 'noopener'; } })))).observe(document.body, {childList: true, subtree: true});
 </script>
 </body>
 </html>
