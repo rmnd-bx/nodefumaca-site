@@ -272,9 +272,9 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
 .fin h2{margin:0;line-height:0}
 .fin .flogo{width:min(420px,72vw);height:auto}
 .fin .call{margin:clamp(28px,3vw,40px) 0 0;font:400 clamp(20px,2vw,28px)/1.1 "Oldburg Display",sans-serif;text-transform:uppercase}
-.finfoot{position:relative;padding:28px 0 clamp(340px,44vw,660px)}
+.finfoot{position:relative;padding-top:28px}
 .finfoot .in{position:relative;z-index:1}
-.finph{position:absolute;inset:0;filter:grayscale(1) contrast(1.08) brightness(.55);width:100%;height:100%;object-fit:cover;object-position:50% 100%;-webkit-mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 30%,#000 72%);mask-image:linear-gradient(180deg,transparent 0,rgba(0,0,0,.25) 30%,#000 72%)}
+.finph{display:block;position:relative;z-index:0;width:100%;height:auto;margin-top:clamp(-200px,-12vw,-80px)}
 .fin .ct{display:grid;gap:10px;justify-items:center;margin:0 0 32px;font-family:"PT Mono",ui-monospace,monospace;font-size:clamp(13px,1.1vw,16px);letter-spacing:.06em;text-transform:uppercase;color:#e6e6e6}
 .fin .ct div{display:flex;gap:10px;justify-content:center;flex-wrap:wrap}
 .fin .ct small{width:auto;font:inherit;color:#9a9a9a;letter-spacing:inherit}
@@ -511,7 +511,6 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
     <p class="call">Leve o show pro seu palco</p>
   </div>
   <div class="finfoot">
-    <img class="bw finph" src="img/show-publico2.jpg" alt="A banda e o público cantando juntos" loading="lazy">
     <div class="in">
       <div class="ct">
         <div><small>WhatsApp</small><span data-c="whats"></span></div>
@@ -520,6 +519,7 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
       </div>
       <div class="ctas"><a class="btn" href="https://wa.link/glh6cp"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M17.5 14.4c-.3-.1-1.8-.9-2-1-.3-.1-.5-.1-.7.1-.2.3-.8 1-.9 1.2-.2.2-.3.2-.6.1-.3-.1-1.3-.5-2.4-1.5-.9-.8-1.5-1.8-1.7-2.1-.2-.3 0-.5.1-.6l.4-.5c.2-.2.2-.3.3-.5.1-.2 0-.4 0-.5l-.9-2.2c-.2-.6-.5-.5-.7-.5h-.6c-.2 0-.5.1-.8.4-.3.3-1 1-1 2.5s1.1 2.9 1.2 3.1c.1.2 2.1 3.2 5.1 4.5 2.5 1 3 .8 3.6.8.6-.1 1.8-.7 2-1.4.2-.7.2-1.3.2-1.4-.1-.2-.3-.3-.6-.4zM12 21.8c-1.8 0-3.5-.5-5-1.4l-.4-.2-3.7 1 1-3.6-.2-.4A9.8 9.8 0 1 1 12 21.8zM12 0a12 12 0 0 0-10.3 18L0 24l6.2-1.6A12 12 0 1 0 12 0z"/></svg>Chamar no WhatsApp</a></div>
     </div>
+    <img class="finph" src="img/rodape-publico.jpg" alt="A banda e o público cantando juntos" width="1920" height="1080" loading="lazy">
   </div>
 </section>
 
