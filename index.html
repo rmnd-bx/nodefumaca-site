@@ -644,7 +644,7 @@ function loopCarousel(track, html, n, opts = {}) {
 /* vídeos */
 const rs = $('reels');
 const reelHTML = REELS.map(([f,t,p]) => `<figure class="reel">
-  <div class="box"><video src="video/${f}.mp4" poster="video/${f}.jpg" preload="none" playsinline loop></video>
+  <div class="box"><video src="video/${f}.mp4?v=2" poster="video/${f}.jpg?v=2" preload="none" playsinline loop></video>
   <button class="play" aria-label="Tocar vídeo: ${t}"></button></div>
   <figcaption>${t}<span>${p}</span></figcaption></figure>`).join('');
 const stopReel = o => { if (o.classList.contains('playing')) { o.classList.remove('playing'); const v = o.querySelector('video'); v.pause(); v.controls = false; } };
