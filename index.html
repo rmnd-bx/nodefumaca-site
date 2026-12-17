@@ -27,7 +27,9 @@
 <link rel="apple-touch-icon" href="apple-touch-icon.png">
 <link rel="manifest" href="manifest.webmanifest">
 <link rel="preload" href="fonts/PTMono-Regular.woff2" as="font" type="font/woff2" crossorigin>
-<link rel="preload" as="image" href="img/capa-1600.webp" imagesrcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" imagesizes="(max-aspect-ratio:16/9) 207vh, 100vw" fetchpriority="high">
+<link rel="preload" as="image" href="img/No_de_Fumaca_Logo_Vert_Branco.svg" media="(max-width:860px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/No_de_Fumaca_Logo_Horizontal_Branco.svg" media="(min-width:861px)" fetchpriority="high">
+<link rel="preload" as="image" href="img/capa-1600.webp" imagesrcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" imagesizes="(max-aspect-ratio:16/9) 207vh, 100vw">
 <script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"MusicGroup","@id":"https://nodefumaca.com.br/#banda","name":"Nó de Fumaça","alternateName":["Banda Nó de Fumaça","No de Fumaca"],"url":"https://nodefumaca.com.br/","logo":"https://nodefumaca.com.br/icon-512.png","image":"https://nodefumaca.com.br/og.jpg","description":"Banda de rock nacional que toca versões mais pesadas e intensas de O Rappa, Planet Hemp, Plebe Rude, Legião Urbana, Charlie Brown Jr., Capital Inicial e Raimundos, misturando hardcore, reggae, rap e punk rock. Show de até 3 horas, com cerca de 35 músicas, equipamento próprio e máquina de fumaça.","genre":["Rock nacional","Hardcore","Reggae","Rap rock","Punk rock"],"foundingLocation":{"@type":"Place","name":"São Caetano do Sul, SP, Brasil"},"areaServed":"Grande São Paulo","telephone":"+55-11-97727-8559","contactPoint":{"@type":"ContactPoint","contactType":"Contratação de shows","telephone":"+55-11-97727-8559","url":"https://wa.link/glh6cp","availableLanguage":"pt-BR"},"sameAs":["https://www.instagram.com/nodefumaca_/","https://www.youtube.com/@bandanodefuma%C3%A7a"],"member":[{"@type":"OrganizationRole","roleName":"Vocal","member":{"@type":"Person","name":"Dirceu Gama","sameAs":"https://www.instagram.com/dirceu_gama/"}},{"@type":"OrganizationRole","roleName":"Guitarra","member":{"@type":"Person","name":"Danilo Couto","sameAs":"https://www.instagram.com/danilojcouto/"}},{"@type":"OrganizationRole","roleName":"Baixo","member":{"@type":"Person","name":"Felipe Freitas","sameAs":"https://www.instagram.com/felipe.amorimfreitas/"}},{"@type":"OrganizationRole","roleName":"Bateria","member":{"@type":"Person","name":"Paulo Henrique","sameAs":"https://www.instagram.com/92phc/"}},{"@type":"OrganizationRole","roleName":"Produtor","member":{"@type":"Person","name":"Roberto Rispoli","sameAs":"https://www.instagram.com/betorispoli1976/"}}]},{"@type":"WebSite","@id":"https://nodefumaca.com.br/#site","url":"https://nodefumaca.com.br/","name":"Banda Nó de Fumaça","inLanguage":"pt-BR","publisher":{"@id":"https://nodefumaca.com.br/#banda"}},{"@type":"WebPage","@id":"https://nodefumaca.com.br/#pagina","url":"https://nodefumaca.com.br/","name":"Banda Nó de Fumaça","description":"Nó de Fumaça é uma banda de rock nacional de São Caetano do Sul (SP) com versões pesadas de O Rappa, Planet Hemp, Charlie Brown Jr. e Capital Inicial. Show de até 3 horas, equipamento próprio e máquina de fumaça. Contrate pelo WhatsApp.","inLanguage":"pt-BR","isPartOf":{"@id":"https://nodefumaca.com.br/#site"},"about":{"@id":"https://nodefumaca.com.br/#banda"},"primaryImageOfPage":"https://nodefumaca.com.br/og.jpg"}]}</script>
 <style>
 /* fontes da marca: Oldburg Display nos títulos, PT Mono nos textos */
@@ -60,9 +62,10 @@ h3{font-size:18px;letter-spacing:.02em}
 section{padding:clamp(72px,10vw,140px) 0;position:relative}
 
 /* dots */
-.dots{position:fixed;left:22px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:14px;z-index:30}
-.dots a{width:7px;height:7px;border-radius:50%;background:#5a5a5a;display:block;transition:.25s}
-.dots a.on{background:#fff;transform:scale(1.35)}
+.dots{position:fixed;left:14px;top:50%;transform:translateY(-50%);display:flex;flex-direction:column;gap:0;z-index:30}
+.dots a{width:24px;height:24px;display:grid;place-items:center}
+.dots a::before{content:"";width:7px;height:7px;border-radius:50%;background:#5a5a5a;transition:.25s}
+.dots a.on::before{background:#fff;transform:scale(1.35)}
 @media(max-width:900px){.dots{display:none}}
 
 /* 1 capa */
@@ -424,12 +427,12 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   .pager button:first-child{margin-left:0}
   .ytinfo{flex-direction:column;align-items:flex-start;gap:28px;margin-top:22px;padding-inline:clamp(20px,6vw,96px)}
   .pager.below{justify-content:flex-start;padding-inline:clamp(20px,6vw,96px);margin-top:28px}
-  .hero .hbg{object-position:50% 40%;animation:settle 1.1s var(--ease) both,panstart 19s ease-in-out .6s forwards,pan 38s ease-in-out 19.6s infinite alternate}
+  .hero .hbg{right:auto;width:auto;min-width:100%;max-width:none;aspect-ratio:16/9;object-fit:cover;transform:translate3d(calc(50vw - 50%),0,0);will-change:transform,translate;animation:panstart 19s ease-in-out .6s forwards,pan 38s ease-in-out 19.6s infinite alternate}
   .tech{row-gap:clamp(56px,12vw,88px)}
 }
 @media(min-width:861px){.mnav{display:none!important}}
-@keyframes panstart{from{object-position:50% 40%}to{object-position:0% 40%}}
-@keyframes pan{from{object-position:0% 40%}to{object-position:100% 40%}}
+@keyframes panstart{from{transform:translate3d(calc(50vw - 50%),0,0)}to{transform:translate3d(0,0,0)}}
+@keyframes pan{from{transform:translate3d(0,0,0)}to{transform:translate3d(calc(100vw - 100%),0,0)}}
 @media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}html{scroll-behavior:auto}}
 </style>
 </head>
@@ -454,9 +457,9 @@ dialog img{max-width:94vw;max-height:90vh;object-fit:contain}
   <a class="btn" href="https://wa.link/glh6cp">Chamar no WhatsApp</a>
 </div>
 <section class="hero" id="capa" data-n="Capa" data-enter>
-  <img class="hbg" src="img/capa-1600.webp" srcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" sizes="(max-aspect-ratio:16/9) 207vh, 100vw" width="2560" height="1440" fetchpriority="high" decoding="async" alt="A banda Nó de Fumaça tocando num palco ao ar livre, envolta em fumaça">
+  <img class="hbg" src="img/capa-1600.webp" srcset="img/capa-960.webp 960w, img/capa-1600.webp 1600w, img/capa-2560.webp 2560w" sizes="(max-aspect-ratio:16/9) 207vh, 100vw" width="2560" height="1440" decoding="async" alt="A banda Nó de Fumaça tocando num palco ao ar livre, envolta em fumaça">
   <div class="hmid">
-    <h1 class="hlogo"><picture><source media="(max-width:860px)" srcset="img/No_de_Fumaca_Logo_Vert_Branco.svg" width="878" height="560"><img src="img/No_de_Fumaca_Logo_Horizontal_Branco.svg" width="1420" height="337" alt="Nó de Fumaça"></picture></h1>
+    <h1 class="hlogo"><picture><source media="(max-width:860px)" srcset="img/No_de_Fumaca_Logo_Vert_Branco.svg" width="878" height="560"><img src="img/No_de_Fumaca_Logo_Horizontal_Branco.svg" width="1420" height="337" fetchpriority="high" alt="Nó de Fumaça"></picture></h1>
     <p class="tag">Rock 'n roll nacional</p>
   </div>
   <div class="hfoot">
