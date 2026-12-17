@@ -631,7 +631,7 @@ $('prev').onclick = () => vc.go(-1);
 $('next').onclick = () => vc.go(1);
 
 /* galeria: mosaico paginado (5 fotos por página, 3 linhas) */
-const G = [1,6,3,4,10,8,11,9,12,14,15,16,13,5,7].map(i => 'img/g' + String(i).padStart(2,'0') + '.jpg');
+const G = Array.from({length:20}, (_, i) => 'img/fotos/f' + String(i + 1).padStart(2,'0') + '.jpg');
 const pages = []; for (let i = 0; i < G.length; i += 5) pages.push(G.slice(i, i + 5));
 const gp = $('gpages');
 gp.innerHTML = pages.map(p => `<div class="gpage">${p.map(s => `<button aria-label="Ampliar foto"><img src="${s}" alt="Foto de show da Nó de Fumaça" loading="lazy"></button>`).join('')}</div>`).join('');
